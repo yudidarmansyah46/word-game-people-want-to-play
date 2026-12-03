@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewords — a word game on a shifting tide</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div>
+      <h1>Tidewords</h1>
+      <p class="tagline">Words rise with the tide. Catch them before they drift away.</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">Score</span><strong id="score">0</strong></div>
+      <div class="stat"><span class="label">Target</span><strong id="target">120</strong></div>
+      <div class="stat"><span class="label">Time</span><strong id="clock">1:30</strong></div>
+      <div class="stat"><span class="label">Words</span><strong id="wordCount">0</strong></div>
+    </div>
+  </header>
+
+  <section id="startScreen" class="panel">
+    <h2>How to play</h2>
+    <p><strong>The twist:</strong> the letters sit on a living tide. Every word you catch
+    makes the tide surge — the whole grid slides one step and fresh letters bubble up
+    from below. The board never sits still, so no two rounds play the same.</p>
+    <ol class="rules">
+      <li>Click tiles (or type letters) to spell a word of <strong>3 or more letters</strong>.</li>
+      <li>Press <strong>Enter</strong> or the <strong>Catch word</strong> button to submit it.</li>
+      <li>Real words score points: rare letters are worth more, longer words earn a bonus.</li>
+      <li><strong>Chain bonus:</strong> if your word starts with the last letter of the
+      previous word, you score <strong>+50%</strong>.</li>
+      <li>Reach <strong>120 points in 90 seconds</strong> to ride out the tide and win.</li>
+    </ol>
+    <p class="controls"><strong>Controls:</strong> mouse click tiles to pick letters ·
+    type letters on the keyboard · <kbd>Enter</kbd> submit · <kbd>Backspace</kbd> undo a
+    letter · <kbd>Esc</kbd> clear the word · <kbd>R</kbd> new round after the game ends.</p>
+    <button id="startBtn" class="big-btn" type="button">Start the tide</button>
+    <p class="note">Every word list lives inside this page. No network, no install, just play.</p>
+  </section>
+
+  <section id="playScreen" class="panel hidden">
+    <div class="tide-row">
+      <div id="tideArrow" class="tide-arrow" title="Tide direction">Tide → slides left after every catch</div>
+      <div id="chainHint" class="chain-hint">First word: any word scores. Chain it next time!</div>
+    </div>
+    <div id="currentWord" class="current-word" aria-live="polite">Pick letters…</div>
+    <div id="grid" class="grid" role="grid" aria-label="Letter grid"></div>
+    <div class="actions">
+      <button id="submitBtn" class="btn" type="button">Catch word ⏎</button>
+      <button id="clearBtn" class="btn ghost" type="button">Clear ⎋</button>
+      <button id="shuffleBtn" class="btn ghost" type="button">Stir tide (2 left)</button>
+    </div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <div class="found-wrap">
+      <h3>Caught words</h3>
+      <ul id="foundList" class="found-list"></ul>
+    </div>
+  </section>
+
+  <section id="endScreen" class="panel hidden">
+    <h2 id="endTitle">The tide goes out…</h2>
+    <p id="endSummary"></p>
+    <p id="endBest"></p>
+    <button id="againBtn" class="big-btn" type="button">Play again (R)</button>
+    <p class="note">Tip: chain words together — a word starting with the last letter of
+    the one before it scores +50%.</p>
+  </section>
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Verdana, sans-serif;
+  color: #06283d;
+  background: linear-gradient(180deg, #0b5e7a 0%, #0e7d8c 45%, #e8f6f3 100%);
+  min-height: 100vh;
+}
+#app { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: space-between; align-items: flex-end;
+  color: #fff; margin-bottom: 14px;
+}
+.topbar h1 { margin: 0; font-size: 42px; letter-spacing: 1px; }
+.tagline { margin: 2px 0 0; opacity: 0.92; font-size: 15px; }
+.hud { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 10px; padding: 6px 12px; text-align: center; min-width: 74px;
+}
+.stat .label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+.stat strong { font-size: 22px; }
+.panel {
+  background: #fffdf6; border-radius: 16px; padding: 20px 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+}
+.hidden { display: none; }
+.panel h2 { margin-top: 0; color: #0b5e7a; font-size: 26px; }
+.rules { line-height: 1.65; font-size: 16px; padding-left: 22px; }
+.controls { background: #e3f2f0; border-left: 4px solid #0e7d8c; padding: 10px 12px; line-height: 1.6; }
+kbd {
+  background: #06283d; color: #fff; border-radius: 4px;
+  padding: 1px 6px; font-family: inherit; font-size: 13px;
+}
+.big-btn {
+  display: inline-block; margin-top: 8px; padding: 13px 26px; font-size: 19px;
+  font-weight: 700; color: #fff; background: #e07b39; border: none;
+  border-radius: 12px; cursor: pointer;
+}
+.big-btn:hover { background: #c9662a; }
+.note { color: #4a6b7a; font-size: 14px; }
+.tide-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+.tide-arrow, .chain-hint {
+  background: #dff3ef; border-radius: 8px; padding: 7px 10px; font-size: 14px;
+}
+.chain-hint { background: #fff3d6; }
+.current-word {
+  font-size: 30px; font-weight: 800; letter-spacing: 4px; text-align: center;
+  min-height: 46px; color: #0b5e7a; border: 2px dashed #7fb8c4;
+  border-radius: 10px; padding: 4px 8px; margin-bottom: 12px; background: #f2fbf9;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  max-width: 460px; margin: 0 auto 14px;
+}
+.tile {
+  aspect-ratio: 1; font-size: 30px; font-weight: 800; color: #06283d;
+  background: linear-gradient(180deg, #ffffff, #cdeef2);
+  border: 2px solid #0b5e7a; border-radius: 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1; user-select: none;
+}
+.tile small { font-size: 12px; font-weight: 600; color: #0e7d8c; margin-top: 2px; }
+.tile:hover { background: #ffe9c9; }
+.tile.picked { background: #ffb347; border-color: #b3541e; transform: translateY(-2px); }
+.tile.fresh { animation: rise 0.45s ease-out; }
+@keyframes rise { from { transform: translateY(14px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+.tile.shake { animation: shake 0.3s; }
+@keyframes shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 10px 18px; font-size: 16px; font-weight: 700; cursor: pointer;
+  color: #fff; background: #0b5e7a; border: none; border-radius: 10px;
+}
+.btn:hover { background: #094a61; }
+.btn.ghost { background: #fff; color: #0b5e7a; border: 2px solid #0b5e7a; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.feedback { text-align: center; font-size: 17px; min-height: 26px; font-weight: 700; margin: 10px 0 4px; }
+.feedback.good { color: #137a3a; }
+.feedback.bad { color: #b3261e; }
+.found-wrap h3 { margin: 8px 0 6px; color: #0b5e7a; }
+.found-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.found-list li {
+  background: #e3f2f0; border: 1px solid #7fb8c4; border-radius: 8px;
+  padding: 5px 10px; font-weight: 700;
+}
+.found-list li span { color: #0e7d8c; font-weight: 600; }
+#clock.low { color: #ff5a3c; }
+@media (max-width: 520px) {
+  .topbar h1 { font-size: 32px; }
+  .tile { font-size: 24px; }
+  .current-word { font-size: 24px; }
+}
